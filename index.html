@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivational Quotes</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 1rem 1rem 100px 1rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        body.desktop-mode {
+            padding: 1rem 0.5rem 120px 0.5rem;
+            background: #f1f5f9;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #334155;
+            letter-spacing: -0.025em;
+        }
+
+        .mobile-text {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin: 1.5rem auto;
+            max-width: 90vw;
+            color: #1e293b;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 770px) {
+            body:not(.desktop-mode) .quote-container,
+            body:not(.desktop-mode) .quote-grid,
+            body:not(.desktop-mode) .buttons,
+            body:not(.desktop-mode) .footer {
+                display: none !important;
+            }
+
+            body:not(.desktop-mode) .mobile-text {
+                display: flex;
+            }
+        }
+
+        .quote-container {
+            background: white;
+            padding: 2.8rem 2.2rem;
+            border-radius: 16px;
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin: 0 auto 2.5rem auto;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.45;
+            color: #1e293b;
+            font-style: italic;
+            max-height: 140px;
+            overflow: hidden;
+            margin-bottom: 1.4rem;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .author {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #64748b;
+            letter-spacing: 0.025em;
+        }
+
+        .buttons {
+            margin-top: 1.8rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.75rem 1.75rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            color: #475569;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.15),
+                0 2px 4px -1px rgba(0, 0, 0, 0.12);
+            border-color: #cbd5e1;
+        }
+
+        /* Desktop‑mode toggle button at the bottom */
+        .desktop-mode-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.85rem 1.6rem;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+            z-index: 1001;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .desktop-mode-toggle:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.6);
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+
+        .desktop-mode-toggle.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+        }
+
+        .desktop-mode-toggle.active:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.6);
+        }
+
+        @media (max-width: 770px) {
+            .desktop-mode-toggle {
+                display: block;
+            }
+        }
+
+        .share-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            min-width: 300px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .share-menu.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .share-menu h3 {
+            margin-bottom: 1.4rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .share-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .share-btn {
+            padding: 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            background: white;
+        }
+
+        .share-btn:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .close-share {
+            position: absolute;
+            top: 0.9rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #94a3b8;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .close-share:hover {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 999;
+            backdrop-filter: blur(3px);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .quote-grid {
+            flex-grow: 1;
+            padding: 2rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .quote-card {
+            background: white;
+            padding: 1.6rem 1.4rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 95px;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .quote-card .quote {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            font-style: italic;
+            color: #1e293b;
+            line-height: 1.5;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .quote-card .author {
+            font-size: 0.93rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #f8fafc;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer span {
+            color: #ef4444;
+            font-size: 1.05em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .footer a:hover {
+            color: #1d4ed8;
+        }
+
+        @media (max-width: 768px) {
+            body.desktop-mode {
+                padding: 1rem 0.5rem 120px 0.5rem;
+            }
+
+            .quote-container {
+                padding: 2rem 1.5rem;
+                height: 260px;
+                max-width: 95vw;
+                margin-bottom: 1.7rem;
+            }
+
+            .quote {
+                font-size: 1.32rem;
+                max-height: 130px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+
+            button {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .share-menu {
+                min-width: 92vw;
+                margin: 0 0.5rem;
+                padding: 1.4rem;
+            }
+
+            .share-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-grid {
+                padding: 1rem 0.5rem 80px 0.5rem !important;
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .quote-container {
+                height: auto !important;
+                min-height: 220px;
+                padding: 1.5rem 1.2rem !important;
+            }
+
+            .quote {
+                font-size: 1.1rem !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DESKTOP MODE BUTTON (bottom‑center) -->
+    <button class="desktop-mode-toggle" id="desktopModeToggle">💻 Switch to Desktop Mode</button>
+
+    <h1>Random Motivational Quotes</h1>
+
+    <!-- MOBILE TEXT -->
+    <div class="mobile-text">
+        <b>Go to desktop</b><br>
+        I don't have time for mobile responsiveness, I have a life.<br>
+        <small>Click the button above or try landscape mode / desktop</small>
+    </div>
+
+    <!-- Quote container -->
+    <div class="quote-container">
+        <div class="quote" id="quote"></div>
+        <div class="author" id="author"></div>
+        <div class="buttons">
+            <button onclick="newQuote()">New Quote</button>
+            <button id="shareBtn">Share</button>
+        </div>
+    </div>
+
+    <div class="quote-grid" id="quoteGrid"></div>
+
+    <!-- Share modal -->
+    <div class="overlay" id="overlay" onclick="closeShare()"></div>
+    <div class="share-menu" id="shareMenu">
+        <button class="close-share" onclick="closeShare()">×</button>
+        <h3>Share this quote</h3>
+        <div class="share-buttons">
+            <a href="#" class="share-btn facebook" id="facebook" target="_blank">
+                <img src="asset/facebook.png" style="height: 10px; width: 10px;">Facebook
+            </a>
+            <a href="#" class="share-btn whatsapp" id="whatsapp" target="_blank">
+               <img src="asset/whatsapp.png" style="height: 10px; width: 10px;"> WhatsApp
+            </a>
+            <a href="#" class="share-btn x-share" id="xShare" target="_blank">
+               <img src="asset/twitter.png" style="height: 10px; width: 10px;"> X / Twitter
+            </a>
+            <a href="#" class="share-btn linkedin" id="linkedin" target="_blank">
+               <img src="asset/linkedin.png" style="height: 10px; width: 10px;"> LinkedIn
+            </a>
+            <button class="share-btn copy-share" id="copyBtn">
+               <img src="asset/copy.png" style="height: 10px; width: 10px;"> Copy Text
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        made with <span>&hearts;</span>
+        <a href="https://moeezmir.netlify.app" target="_blank">Mir Moeez</a>
+    </div>
+
+    <script>
+       const quotes = [
+    { text: "Let me control the textbooks, and I will control the state.", author: "– Adolf Hitler" },
+    { text: "Tell a lie loud enough and long enough and people will believe it.", author: "– Adolf Hitler" },
+    { text: "Never Trust a Jew.", author: "– Nikola Tesla" },
+    { text: "Don't let what you cannot do interfere with what you can do.", author: "– John Wooden" },
+    { text: "I've failed over and over again in my life. That is why I succeed.", author: "– Michael Jordan" },
+    { text: "The greatest hazard in life is to risk nothing.", author: "– Steve Jobs" },
+    { text: "Do what you can, with what you have, where you are.", author: "– Teddy Roosevelt" },
+    { text: "The most certain way to succeed is always to try just one more time.", author: "– Thomas Edison" },
+    { text: "If you don't like something, change it. If you can't change it, change your attitude.", author: "– Maya Angelou" },
+    { text: "You have to believe in yourself when no one else does.", author: "– Serena Williams" },
+    { text: "When you have a dream, you've got to grab it and never let go.", author: "– Carol Burnett" },
+    { text: "When we strive to become better than we are, everything around us becomes better too.", author: "– Paulo Coelho" },
+    { text: "Just one small positive thought in the morning can change your whole day.", author: "– Dalai Lama" },
+    { text: "Failure is a great teacher and every mistake has a lesson to offer.", author: "– Oprah Winfrey" },
+    { text: "Success is never final; failure is never fatal. It's courage that counts.", author: "– Winston Churchill" }
+];
+
+let currentQuote = {};
+
+function newQuote() {
+    currentQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById('quote').textContent = currentQuote.text;
+    document.getElementById('author').textContent = currentQuote.author;
+    updateShares();
+}
+
+function updateShares() {
+    const text = `"${currentQuote.text}" – ${currentQuote.author}`;
+    const encoded = encodeURIComponent(text);
+    const url = encodeURIComponent(window.location.href);
+
+    document.getElementById('facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    document.getElementById('whatsapp').href = `https://wa.me/?text=${encoded}`;
+    document.getElementById('xShare').href = `https://twitter.com/intent/tweet?text=${encoded}`;
+    document.getElementById('linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+}
+
+function openShare() {
+    document.getElementById('shareMenu').classList.add('active');
+    document.getElementById('overlay').classList.add('active');
+    updateShares();
+}
+
+function closeShare() {
+    document.getElementById('shareMenu').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+}
+
+document.getElementById('shareBtn').onclick = openShare;
+document.getElementById('copyBtn').onclick = function () {
+    navigator.clipboard.writeText(`"${currentQuote.text}" – ${currentQuote.author}`).then(() => {
+        const btn = this;
+        const oldText = btn.innerHTML;
+        btn.innerHTML = '<span style="font-size: 14px;">✅</span> Copied!';
+        setTimeout(() => (btn.innerHTML = oldText), 1500);
+    });
+};
+
+function loadGrid() {
+    const grid = document.getElementById('quoteGrid');
+    grid.innerHTML = '';
+    quotes.slice(0, 6).forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'quote-card';
+        card.onclick = () => {
+            currentQuote = q;
+            document.getElementById('quote').textContent = q.text;
+            document.getElementById('author').textContent = q.author;
+            updateShares();
+        };
+        card.innerHTML = `<div class="quote">${q.text}</div><div class="author">${q.author}</div>`;
+        grid.appendChild(card);
+    });
+}
+
+// DESKTOP MODE TOGGLE (bottom button)
+const toggleBtn = document.getElementById('desktopModeToggle');
+let isDesktopMode = localStorage.getItem('desktopMode') === 'true';
+
+function applyDesktopModeState() {
+    document.body.classList.toggle('desktop-mode', isDesktopMode);
+    if (isDesktopMode) {
+        toggleBtn.textContent = '📱 Mobile Mode';
+        toggleBtn.classList.add('active');
+    } else {
+        toggleBtn.textContent = '💻 Switch to Desktop Mode';
+        toggleBtn.classList.remove('active');
+    }
+}
+
+toggleBtn.onclick = function () {
+    isDesktopMode = !isDesktopMode;
+    localStorage.setItem('desktopMode', isDesktopMode);
+    applyDesktopModeState();
+};
+
+// Initialize
+newQuote();
+loadGrid();
+applyDesktopModeState();
+</script>
+</body>
+</html>
